@@ -1,0 +1,402 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", "Palatino", serif;
+  background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #ffd4e0 100%);
+  color: #5a4a4a;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 182, 193, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 70%,
+      rgba(255, 218, 224, 0.3) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 240, 245, 0.2) 0%,
+      transparent 70%
+    );
+  animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 1.5s ease;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  color: #d4567f;
+  margin-bottom: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  color: #7a6060;
+  font-style: italic;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* Section Styling */
+section {
+  padding: 80px 20px;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #d4567f;
+  margin-bottom: 50px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Reasons Section */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.reason-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(212, 86, 127, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1s ease;
+}
+
+.reason-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(212, 86, 127, 0.2);
+}
+
+.reason-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.reason-card h3 {
+  color: #d4567f;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.reason-card p {
+  color: #7a6060;
+  line-height: 1.6;
+}
+
+/* Memories Section */
+.memories {
+  background: linear-gradient(135deg, #ffe4e9 0%, #fff5f7 100%);
+  border-radius: 30px;
+  padding: 60px 40px;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.memory-card {
+  background: white;
+  padding: 0;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(212, 86, 127, 0.08);
+  animation: fadeInUp 1s ease;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(212, 86, 127, 0.15);
+}
+
+.memory-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.memory-content {
+  padding: 20px;
+}
+
+.memory-card h4 {
+  color: #d4567f;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.memory-card p {
+  color: #7a6060;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Confession Section */
+.confession {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.confession-box {
+  background: white;
+  padding: 60px 40px;
+  border-radius: 30px;
+  max-width: 700px;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(212, 86, 127, 0.15);
+  animation: scaleIn 1s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confession-box h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.confession-box p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  margin-bottom: 40px;
+  color: #7a6060;
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 18px 50px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #ff6b9d 0%, #d4567f 100%);
+  color: white;
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(212, 86, 127, 0.4);
+}
+
+.btn-also-yes {
+  background: linear-gradient(135deg, #ffa6c9 0%, #ff8db3 100%);
+  color: white;
+}
+
+.btn-also-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(255, 141, 179, 0.4);
+}
+
+/* Response Message */
+.response {
+  margin-top: 30px;
+  font-size: 1.5rem;
+  color: #d4567f;
+  font-weight: 600;
+  display: none;
+  animation: fadeInUp 0.5s ease;
+}
+
+/* Ending Section */
+.ending {
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+}
+
+.ending h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.ending p {
+  font-size: 1.2rem;
+  color: #7a6060;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+/* Music Control */
+.music-control {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(212, 86, 127, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.music-control:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(212, 86, 127, 0.3);
+}
+
+.music-control span {
+  font-size: 24px;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .confession-box p {
+    font-size: 1.1rem;
+  }
+}
